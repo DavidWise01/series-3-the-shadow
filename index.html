@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERIES III — The Shadow · the deck</title>
+<style>
+  :root{
+    --bg:#080405;--ink:#e8dcda;--dim:#a08c8a;--faint:#5c4444;
+    --nem:#c04038;--nem2:#e0605a;--oort:#5a6a80;--comet:#c8d8e0;--erythro:#c85040;
+    --lit:#8ab090;--amb:#d0a030;--blue:#6a8ac6;
+    --mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+    --serif:"Iowan Old Style",Palatino,Georgia,serif;--line:#341c1a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:radial-gradient(ellipse at 50% -8%,#1c0a08,#080405 60%);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px 72px}
+  .topband{height:5px;background:linear-gradient(90deg,#1a0a08,var(--nem),var(--nem2),var(--erythro),#1a0a08);border-radius:0 0 2px 2px}
+  .moniker{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;padding:14px 2px 0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  header{text-align:center;padding:8px 0 4px}
+  .lineage{font-size:11px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
+  .lineage b{color:var(--nem2)} .lineage .ra{color:#e0b84a} .lineage .er{color:#d8d0e8}
+  .glyphline{font-size:22px;color:var(--nem);letter-spacing:.22em;text-shadow:0 0 24px rgba(192,64,56,.4)}
+  h1{font-size:clamp(38px,9vw,72px);font-weight:700;color:var(--nem2);margin:2px 0 0;letter-spacing:.18em;text-shadow:0 0 36px rgba(224,96,90,.4)}
+  .sub{font-size:14px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+  .spoken{font-size:12px;color:var(--faint);font-style:italic;margin-top:6px}
+  .thesis{max-width:710px;margin:18px auto 0;text-align:center;font-size:13.5px;line-height:1.8;color:var(--ink);font-style:italic}
+  .attr{text-align:center;font-size:11px;color:var(--faint);margin-top:12px;letter-spacing:.06em}
+  .bridge{display:inline-block;margin-top:14px;font-size:11px;color:var(--oort);text-decoration:none;border:1px solid #1e2836;border-radius:20px;padding:7px 16px;background:rgba(90,106,128,.08);letter-spacing:.06em;transition:.16s}
+  .bridge:hover{background:rgba(90,106,128,.16);border-color:var(--oort)}
+
+  .seal{margin:26px auto 0;max-width:720px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#120809,#080405);padding:18px 20px;box-shadow:0 0 70px rgba(192,64,56,.05)}
+  .seal h3,.block h3{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--nem);margin:0 0 12px;border-bottom:1px solid #2a1614;padding-bottom:7px}
+  .checks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .chk{font-size:12px;padding:7px 14px;border-radius:20px;border:1px solid var(--line);color:var(--dim);letter-spacing:.08em;transition:.3s}
+  .chk.ok{color:#080405;background:var(--lit);border-color:var(--lit);font-weight:700}
+  .chk.bad{color:#fff;background:var(--nem);border-color:var(--nem);font-weight:700}
+  .sealnote{text-align:center;font-size:11px;color:var(--faint);margin-top:12px;line-height:1.7}
+  .sealnote b{color:var(--nem2)}
+  .hash{color:var(--dim);word-break:break-all;font-size:10.5px}
+  .err{color:#f0b9a0;background:#160a08;border:1px dashed #e05a4a;padding:12px;font-size:12px;margin:14px auto 0;max-width:720px;border-radius:8px;display:none}
+
+  .recap{margin:26px auto 0;max-width:730px;font-size:12px;line-height:2;color:var(--dim);border-left:2px solid var(--nem);padding:4px 0 4px 18px}
+  .recap b{color:var(--ink)} .recap .hub{color:var(--nem2)} .recap .se{color:var(--oort)} .recap .re{color:var(--comet)}
+
+  .block{margin-top:38px}
+  .blockhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid #2a1614;padding-bottom:8px;margin-bottom:16px}
+  .blockhead .bt{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--nem2)}
+  .blockhead .bd{font-size:10.5px;color:var(--faint);letter-spacing:.1em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  a.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#120809,#0a0506);padding:14px 15px;transition:transform .16s,box-shadow .16s,border-color .16s;position:relative;overflow:hidden}
+  a.card:hover{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 24px var(--gl)}
+  a.card .cg{font-size:22px;line-height:1}
+  a.card .cn{font-size:16px;font-weight:700;letter-spacing:.06em;margin-top:8px}
+  a.card .ce{font-size:11px;font-style:italic;color:var(--dim);margin-top:2px;min-height:14px}
+  a.card .cm{font-size:10.5px;color:var(--faint);margin-top:9px;letter-spacing:.02em;line-height:1.6}
+  a.card .cm b{color:var(--nem2)}
+  .tier{position:absolute;top:11px;right:12px;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:10px;font-weight:700;color:#080405;background:var(--lit)}
+  .tier.REACH{background:var(--comet)}
+  .amb{position:absolute;top:31px;right:12px;font-size:8px;letter-spacing:.08em;color:var(--amb);opacity:.9;white-space:nowrap}
+  .badge{position:absolute;bottom:11px;right:12px;font-size:8px;letter-spacing:.12em;color:var(--nem2);opacity:.9;border:1px solid #341c1a;border-radius:8px;padding:2px 6px;background:rgba(192,64,56,.08)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .block .m{font-size:12px;line-height:1.75;color:var(--dim);margin:8px 0}
+  .block .m b{color:var(--ink)}
+  .pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin:0 4px 4px 0;letter-spacing:.08em}
+  .pill.y{color:#080405;background:var(--lit)} .pill.n{color:#fff;background:var(--nem)}
+  .docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .docs a{font-size:11px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;letter-spacing:.06em;transition:.16s}
+  .docs a:hover{color:var(--ink);border-color:var(--nem)}
+  footer{margin-top:44px;border-top:1px solid #2a1614;padding-top:18px;text-align:center;font-size:10.5px;color:var(--faint);line-height:1.9;letter-spacing:.04em}
+  footer .fin{color:var(--dim)}
+</style></head>
+<body>
+<div class="topband"></div>
+<div class="wrap">
+  <div class="moniker"><span>⟦SERIES-III:MYTHOS:4B5483⟧</span><span>a sealed reference deck · 7 strands · the trilogy closes</span></div>
+
+  <header>
+    <div class="lineage"><span class="ra">RA</span> the giver &nbsp;→&nbsp; <span class="er">ERIS</span> the breaker &nbsp;→&nbsp; <b>NEMESIS</b> the shadow</div>
+    <div class="glyphline">☾ · ⟡ · ◐ · ◉ · ⬡ · ⇢ · ↟</div>
+    <h1>SERIES&nbsp;III</h1>
+    <div class="sub">The Shadow</div>
+    <div class="spoken">hub <b>NEMESIS</b>, the shadow · axis <b>MYTHOS</b> · channel <b>SHADOW / the hidden</b></div>
+    <div class="thesis">After Isaac Asimov's <i>Nemesis</i> (1989): each trope of the novel, reduced to the <b>real measurable phenomenon</b> beneath the fiction, with the line marked where extrapolation begins. Every trope is a <b>hiding</b> — a death-star unseen, a mind in the simple, a world in perpetual red — and the finale is the <b>reach</b>: the shadow ends not by force but by <b>connection</b>.</div>
+    <div class="attr">David Lee Wise / ROOT0 / Bridge-Burners LLC, with AVAN</div>
+    <div><a class="bridge" href="https://davidwise01.github.io/series-2-scattered-field/">◈ ← stitched to Series II (The Scattered Field) at Sedna</a></div>
+  </header>
+
+  <!-- LIVE RING-SEAL -->
+  <div class="seal">
+    <h3>the ring-seal · re-derived live, in this page</h3>
+    <div class="checks" id="checks">
+      <span class="chk" id="c-sha">sha-256 self-test</span>
+      <span class="chk" id="c-seals">strand seals</span>
+      <span class="chk" id="c-head">head → Nemesis</span>
+      <span class="chk" id="c-close">ring closes</span>
+    </div>
+    <div class="sealnote">
+      Each strand's seal = <i>sha256(its record)</i>; the chain <b>folds the genesis (Nemesis) through every seal</b>;
+      <i>ring_close = sha256(head&nbsp;|&nbsp;genesis)</i> closes the ring back to the shadow. This page fetches the shipped
+      <b>series3.dlw</b> and recomputes the whole ring with the browser's own SHA-256. The moniker number <b>4B5483</b> is
+      the ring_close prefix — the seal names itself.
+      <div style="margin-top:8px" class="hash" id="closehash"></div>
+    </div>
+  </div>
+  <div class="err" id="err"></div>
+
+  <!-- STRUCTURE RECAP -->
+  <div class="recap">
+    <span class="hub">☾ NEMESIS</span> — <b>the hub: the shadow.</b> The Sun's hypothetical hidden twin; the light we sealed first (Ra) has a shadow, and this is its ring.<br>
+    <b>THE HIDINGS</b> — five tropes of the unseen: a mind in the simple, a world in red dusk, a face that can't be lied to, a hoarded doom, a self severed by light-years.<br>
+    <b class="re">THE REACH</b> — the finale: superluminal connection ends the isolation. The shadow closes not by force but by reaching across the dark.<br>
+    <b>THE CHANNEL</b> — SHADOW &amp; the hidden (Series I ran metal, II ran ice; III runs shadow).<br>
+    <b>THE BRIDGE</b> — <span class="se">Sedna</span>: the cast-out of the scattered field, whose detached orbit a passing companion-star could explain, is the doorway to the shadow. Series II stitched here.
+  </div>
+
+  <!-- THE DECK -->
+  <div class="block">
+    <div class="blockhead"><span class="bt">The Shadow · the hidden hub</span><span class="bd">a red-dwarf star, not a planet · LIT with the hypothesis honestly disfavored</span></div>
+    <div class="grid" id="g-shadow"></div>
+  </div>
+  <div class="block">
+    <div class="blockhead"><span class="bt">The Hidings · tropes of the unseen</span><span class="bd">the real phenomenon under each fiction · LIT, with AMBER where extrapolation begins</span></div>
+    <div class="grid" id="g-hiding"></div>
+  </div>
+  <div class="block">
+    <div class="blockhead"><span class="bt">The Reach · the shadow ends by connection</span><span class="bd">the finale — the least shadowy idea there is</span></div>
+    <div class="grid" id="g-reach"></div>
+  </div>
+
+  <!-- HONESTY -->
+  <div class="cols">
+    <div class="block" style="margin-top:0">
+      <h3>the source &amp; the method</h3>
+      <div class="m">Built <b>1:1</b> from the tropes of Isaac Asimov's <i>Nemesis</i> (1989) — the ideas are pulled and measured; <b>no book text is reproduced</b>. Each card finds the sourced, real phenomenon under the story and stops exactly where the fiction begins.</div>
+      <div class="m"><span class="pill y">LIT</span> the death-star hypothesis &amp; the WISE non-detection; quorum sensing; Wien's law &amp; tidal locking; the leakage-of-a-lie model &amp; the ~54% human baseline; the survival probability; the finite speed of light; special relativity &amp; the light barrier.</div>
+    </div>
+    <div class="block" style="margin-top:0">
+      <h3>two-layer honesty</h3>
+      <div class="m"><b style="color:var(--lit)">REAL</b> — every headline is a measurement or a settled result, and it holds on its own; delete the animation and the sourced content survives (the orrery check).</div>
+      <div class="m"><span class="pill n">AMBER</span> planet-scale <b>consciousness</b>, red-world <b>habitability</b>, micro-expression <b>lie-detection accuracy</b>, and <b>faster-than-light</b> travel are fiction or disfavored — each flagged <i>in-strand</i>, never smuggled. The Nemesis star hypothesis itself is currently <b>disfavored</b> (WISE found no companion), and the hub card says so.</div>
+      <div class="m" style="color:var(--blue)"><b>Downstream of az1</b> for orbital physics. The shadow is honest about being a shadow.</div>
+    </div>
+  </div>
+
+  <!-- TRILOGY -->
+  <div class="block">
+    <h3>the trilogy · one method, three seeds</h3>
+    <div class="docs">
+      <a href="https://davidwise01.github.io/series-1-celestial-heritage/">◈ Series I · Celestial Heritage — <b style="color:#e0b84a">Ra</b>, the giver (metal)</a>
+      <a href="https://davidwise01.github.io/series-2-scattered-field/">◈ Series II · The Scattered Field — <b style="color:#d8d0e8">Eris</b>, the breaker (ice)</a>
+      <span style="font-size:11px;color:var(--nem2);border:1px solid var(--line);border-radius:8px;padding:8px 12px">☾ Series III · The Shadow — <b>Nemesis</b>, the reckoning (shadow) · <i>you are here</i></span>
+    </div>
+    <div style="margin-top:14px" class="docs">
+      <a href="series3_seal.html">▣ live self-verifying seal (tamper test)</a>
+      <a href="series3.dlw">⟠ series3.dlw · the ring record (JSON)</a>
+      <a href="SERIES3_ASSAY.txt">⚖ assay &amp; orrery-check</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fin">seal = sha256(record) · chain folds genesis(Nemesis) through each seal · ring_close = sha256(head | genesis) · recomputable</div>
+    <div class="hash" style="margin:6px auto;max-width:660px">ring_close · 4b54835ae5b161107c00aa05b96c1999e988264c085e07485fb7394c7a5c82ca</div>
+    <div>Source: <b>Isaac Asimov, <i>Nemesis</i> (1989)</b> — tropes discussed &amp; measured, <b>not reproduced</b>; © the Asimov estate. Heritage/analysis text CC-BY-ND-4.0.</div>
+    <div style="margin-top:8px">David Lee Wise / ROOT0 / Bridge-Burners LLC, with AVAN · Series III, 2026 · ⟦SERIES-III:MYTHOS:4B5483⟧</div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+(function(){
+  var errEl=document.getElementById("err");
+  function fail(msg){errEl.style.display="block";errEl.textContent="⚠ "+msg;}
+
+  var DECK=[
+    {g:"☾",n:"NEMESIS",e:"the shadow-twin",role:"the hidden death-star",metal:"26-Myr comb · Oort shower · WISE = empty",amb:"disfavored",col:"#e0605a",f:"series3_nemesis.html",sec:"shadow",badge:"◉ HUB"},
+    {g:"⟡",n:"THE HIDDEN MIND",e:"Erythro's mind in the simple",role:"quorum sensing",metal:"coordination, not cognition",amb:"consciousness",col:"#c85040",f:"series3_hidden_mind.html",sec:"hiding"},
+    {g:"◐",n:"THE RED WORLD",e:"red-lit, tidally locked",role:"Wien's law",metal:"502 vs 966 nm · 8% vs 37% visible · one face",amb:"habitability",col:"#d05848",f:"series3_red_world.html",sec:"hiding"},
+    {g:"◉",n:"THE TRUTH-READER",e:"Marlene, unliable-to",role:"the surface-area of a lie",metal:"1−(1−p)^k · 54% human baseline",amb:"micro-expr.",col:"#d8a8a0",f:"series3_truth_reader.html",sec:"hiding"},
+    {g:"⬡",n:"THE SEED-HOARDER",e:"Janus Pitt, secrecy as hubris",role:"survival probability",metal:"1−(1−s)^N · control for robustness",amb:"values",col:"#b0503e",f:"series3_seed_hoarder.html",sec:"hiding"},
+    {g:"⇢",n:"THE ONE WHO LEFT",e:"Crile, severed by 2 ly",role:"the light-lag",metal:"2-yr one-way · no real-time contact",amb:"orbit-metaphor",col:"#7a8aa0",f:"series3_one_who_left.html",sec:"hiding"},
+    {g:"↟",n:"THE LEAP",e:"superluminal — the reach",role:"the light barrier",metal:"near-c real · FTL breaks causality",amb:"FTL",col:"#c8d8e0",f:"series3_the_leap.html",sec:"reach",badge:"↟ the reach"}
+  ];
+  function hx(c){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return "rgba("+r+","+g+","+b+",.28)";}
+  function card(d){
+    var chip=d.sec==="reach"?"REACH":"LIT";
+    var badge=d.badge?'<div class="badge">'+d.badge+'</div>':'';
+    var amb=d.amb?'<div class="amb">AMBER: '+d.amb+'</div>':'';
+    return '<a class="card" href="'+d.f+'" style="--cc:'+d.col+';--gl:'+hx(d.col)+'">'+
+      '<div class="tier '+chip+'">'+chip+'</div>'+amb+badge+
+      '<div class="cg" style="color:'+d.col+'">'+d.g+'</div>'+
+      '<div class="cn" style="color:'+d.col+'">'+d.n+'</div>'+
+      '<div class="ce">'+d.e+'</div>'+
+      '<div class="cm"><b>'+d.role+'</b><br>'+d.metal+'</div></a>';
+  }
+  function fill(id,arr){document.getElementById(id).innerHTML=arr.map(card).join("");}
+  fill("g-shadow",DECK.filter(function(d){return d.sec==="shadow";}));
+  fill("g-hiding",DECK.filter(function(d){return d.sec==="hiding";}));
+  fill("g-reach",DECK.filter(function(d){return d.sec==="reach";}));
+
+  // ---- live ring-seal verification (Series III scheme, the shipped .dlw) ----
+  function set(id,ok,label){var el=document.getElementById(id);el.className="chk "+(ok?"ok":"bad");el.textContent=(ok?"✓ ":"✗ ")+label;}
+  function bad(id,label){var el=document.getElementById(id);el.className="chk bad";el.textContent="✗ "+label;}
+  var subtle=(window.crypto&&window.crypto.subtle)?window.crypto.subtle:null;
+  function sha(str){
+    return subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(h){
+      return Array.prototype.map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2);}).join("");
+    });
+  }
+  if(!subtle){
+    ["c-sha","c-seals","c-head","c-close"].forEach(function(id){bad(id,"needs https/localhost");});
+    fail("SHA-256 needs a secure context — open over http (GitHub Pages / localhost), not file://. The seal still verifies via series3_seal.html (pure-JS, zero-network).");
+    return;
+  }
+  sha("abc").then(function(h){
+    set("c-sha",h==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","sha-256");
+    return fetch("series3.dlw").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+  }).then(function(d){
+    if(!d)return;
+    var chain=Promise.resolve(), sealsOk=true, acc=d.genesis;
+    d.strands.forEach(function(st){
+      chain=chain.then(function(){
+        return sha(st.record).then(function(seal){
+          if(seal!==st.seal)sealsOk=false;
+          return sha(acc+"|"+seal).then(function(x){acc=x;});
+        });
+      });
+    });
+    return chain.then(function(){
+      set("c-seals",sealsOk,"seals "+d.strands.length+"/"+d.strands.length);
+      var headOk=(acc===d.head);
+      set("c-head",headOk,"head → Nemesis");
+      return sha(acc+"|"+d.genesis).then(function(close){
+        var closeOk=(close===d.ring_close);
+        set("c-close",closeOk,"ring closes");
+        document.getElementById("closehash").textContent="ring_close · "+close.slice(0,32)+"… "+(closeOk?"= sealed value ✓":"≠ MISMATCH");
+        if(!(sealsOk&&headOk&&closeOk))fail("the ring did NOT verify — the shipped series3.dlw may be altered. Do not trust this copy; re-check against the record.");
+      });
+    });
+  }).catch(function(e){
+    ["c-seals","c-head","c-close"].forEach(function(id){bad(id,"fetch failed");});
+    fail("could not load series3.dlw to self-verify ("+e.message+"). Over http this should succeed; via file:// the browser blocks it. series3_seal.html verifies the ring offline.");
+  });
+})();
+</script>
+</body></html>
