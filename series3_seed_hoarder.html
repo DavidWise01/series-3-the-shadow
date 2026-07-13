@@ -131,7 +131,7 @@
   document.getElementById("slab").textContent=s.toFixed(2);
   document.getElementById("nlab").textContent=N;
   document.getElementById("measure").innerHTML='<span class="h">Pitt (N=1): <b style="color:var(--hoard)">'+(surv(s,1)*100).toFixed(0)+'%</b></span><span>at N='+N+': <b>'+(surv(s,N)*100).toFixed(0)+'%</b></span><span>disperse (N=10): <b>'+(surv(s,10)*100).toFixed(0)+'%</b></span>';
-  drawSurv();drawStrat();
+  try{drawSurv();drawStrat();}catch(e){var el=document.getElementById("err");el.style.display="block";el.textContent="hoarder fault: "+(e&&e.message);}
  }
  document.getElementById("s").addEventListener("input",function(){s=this.value/100;update();});
  document.getElementById("n").addEventListener("input",function(){N=+this.value;update();});

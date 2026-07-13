@@ -150,10 +150,10 @@
   } else {
    document.getElementById("measure").innerHTML='<span class="f">v > c \u2014 <b>the leap</b></span><span>Earth time: <b>~instant</b></span><span class="f">\u03b3: <b>imaginary</b></span><span class="f">price: <b>causality</b></span>';
   }
-  drawDial();
+  try{drawDial();drawCone();}catch(e){var el=document.getElementById("err");el.style.display="block";el.textContent="leap fault: "+(e&&e.message);}
  }
  document.getElementById("v").addEventListener("input",function(){b=this.value/100;update();});
- drawCone();window.addEventListener("resize",function(){drawCone();drawDial();});
+ window.addEventListener("resize",function(){update();});
  update();
 })();
 </script></body></html>
